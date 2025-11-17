@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daily Motivation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="leaf-bg"></div>
+  <main class="frame">
+    <div class="card">
+      <aside class="side">
+        <div class="brand">
+          <div class="logo">🌿</div>
+          <div>
+            <div class="app-name">Daily Motivation</div>
+            <div class="tag">Your daily mood check</div>
+          </div>
+        </div>
+        <nav class="side-nav">
+          <button class="nav-btn active" onclick="showScreen('welcome')">Welcome</button>
+          <button class="nav-btn" onclick="showScreen('about')">About</button>
+          <button class="nav-btn" onclick="showScreen('mood')">Mood</button>
+          <button class="nav-btn exit-btn" onclick="exitApp()">Exit</button>
+        </nav>
+        <div class="side-foot">
+          <small>Made for class — mental-health friendly</small>
+        </div>
+      </aside>
+      <section class="main">
+        <div id="welcome" class="screen active">
+          <h1>Welcome to <span style="color:#7DCFB6;font-weight:800">Daily Motivation</span> 🌱</h1>
+          <p>Take a quick mood check.<br> We'll give you a short, gentle boost tailored to how you feel.</p>
+          <div class="controls">
+            <button class="primary" onclick="showScreen('about')">Let's Start</button>
+          </div>
+        </div>
+        <div id="about" class="screen">
+          <h2>About</h2>
+          <p>Daily Motivation offers short motivational quotes based on your mood — designed to feel calm, not loud.</p>
+          <div class="controls">
+            <button onclick="showScreen('mood')">Proceed to Mood Check</button>
+            <button class="ghost" onclick="showScreen('welcome')">Back</button>
+          </div>
+        </div>
+        <!-- MOOD SCREEN: Responsive card, five moods, fits both desktop and mobile -->
+        <div id="mood" class="screen">
+          <div class="mood-card-alt">
+            <h2 class="mood-title">How are you feeling this day?</h2>
+            <div class="mood-emoji-large" id="mainEmoji">😊</div>
+            <div class="mood-status" id="mainLabel">I'm Feeling Happy</div>
+            <div class="mood-arc-alt">
+              <span class="mood-emoji" data-mood="happy" onclick="selectMood(0)">😊</span>
+              <span class="mood-emoji" data-mood="sad" onclick="selectMood(1)">😢</span>
+              <span class="mood-emoji" data-mood="tired" onclick="selectMood(2)">🥱</span>
+              <span class="mood-emoji" data-mood="stressed" onclick="selectMood(3)">😰</span>
+              <span class="mood-emoji" data-mood="angry" onclick="selectMood(4)">😡</span>
+            </div>
+            <div class="controls">
+              <button class="primary mood-btn-alt" onclick="confirmMood()">Set Mood</button>
+              <button class="ghost" onclick="showScreen('about')">Back</button>
+            </div>
+          </div>
+        </div>
+        <div id="quote" class="screen">
+          <h2 id="quoteTitle">Your Motivation</h2>
+          <p id="quoteText" class="quote"></p>
+          <div class="controls">
+            <button onclick="showScreen('mood')">Choose Another Mood</button>
+            <button class="ghost" onclick="showScreen('welcome')">Home</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
